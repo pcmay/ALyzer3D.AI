@@ -210,7 +210,9 @@ def create_model_with_features(max_length, embedding_dim, num_scalar_features):
     return model
 
 # --- 3. Main Training Loop ---
-def main():
+def main(seed=42):
+    tf.keras.utils.set_random_seed(seed)
+    torch.manual_seed(seed)
     print(f"--- SCRIPT: Training Model with Dedicated Scalar Pathway ---")
     os.makedirs(SAVE_DIR, exist_ok=True)
     
@@ -238,7 +240,7 @@ def main():
     pae_row_all = np.expand_dims(base_all["pae_row"], -1)
     pae_col_all = np.expand_dims(base_all["pae_col"], -1)
     
-    skf = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=42)
+    skf = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=seed)
     
     fold_metrics = []
     prediction_df = pd.DataFrame({'sequence': sequences})

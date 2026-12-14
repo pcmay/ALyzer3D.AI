@@ -1,0 +1,4 @@
+/train_data
+*.pyc
+/outputs
+/saved_models
